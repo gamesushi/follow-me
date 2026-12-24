@@ -52,7 +52,7 @@ async function init() {
   chart = await (await fetch('/charts/doit-ref.json')).json();
   song.src = chart.video;
   startSel.innerHTML = `<option value="0">从头（含开场）</option>` +
-    chart.chapters.map((c, i) => `<option value="${c.cardStart - 1}">${i + 1}. ${c.ja}（${ACTIONS[c.action].label}）</option>`).join('');
+    chart.chapters.map((c, i) => `<option value="${c.cardStart - 1}">${i + 1}. ${c.name}（${c.zh}）</option>`).join('');
   song.addEventListener('error', () => { msg.textContent = '视频加载失败：请确认 assets/ref/doit.mp4 存在。'; });
 }
 
@@ -193,6 +193,15 @@ function currentChapter(t: number): Chapter | null {
   return null;
 }
 
+/** 开场、过场时显示的字，用 " / " 分开的几句按时间轮换 */
+function segmentText(t: number): string {
+  const s = chart.segments.find((x) => t >= x.start && t < x.end);
+  if (!s || s.kind === 'outro') return '';
+  const parts = s.text.split(' / ');
+  const step = s.kind === 'count' ? 0.5 : s.kind === 'intro' ? 1 : 2;
+  return parts[Math.min(parts.length - 1, Math.floor((t - s.start) / step))] ?? '';
+}
+
 function frame() {
   const g = game;
   if (!g || !g.running) return;
@@ -213,8 +222,8 @@ function frame() {
 
   // 动作提示
   const c = currentChapter(t);
-  $('verb-ja').textContent = c?.ja ?? '';
-  $('verb-en').textContent = c?.en ?? '';
+  $('verb-ja').textContent = c?.name ?? segmentText(t);
+  $('verb-en').textContent = c?.zh ?? '';
   const scene = c ? [...c.scenes].reverse().find((s) => t >= s.start) : undefined;
   $('verb-hint').textContent = !c ? '' : t < c.playStart ? `看示范：${ACTIONS[c.action].label}` : `${scene?.desc ?? ''}：跟着拍子${ACTIONS[c.action].label}！`;
 

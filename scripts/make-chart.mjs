@@ -9,45 +9,45 @@ const beat = 60 / BPM;
 
 /** 开场、过场、结尾（不判定） */
 const segments = [
-  { kind: 'intro', start: 0, end: 3, text: '片名与制作名单' },
-  { kind: 'intro', start: 3, end: 5, text: '（黑场）' },
-  { kind: 'intro', start: 5, end: 9, text: 'DO IT!' },
-  { kind: 'intro', start: 9, end: 13, text: '映像にあわせて、うごいてみよう！' },
-  { kind: 'intro', start: 13, end: 15, text: 'ARE YOU READY?' },
-  { kind: 'count', start: 15, end: 17, text: 'ONE! TWO! THREE! FOUR!' },
-  { kind: 'interlude', start: 65, end: 73, text: 'GREAT! / なかなかいいんじゃなーい？ / もういっかいいくよー？' },
-  { kind: 'interlude', start: 121, end: 129, text: 'すーばらしいじゃーん！ / レベルアップしていくぜー？' },
-  { kind: 'interlude', start: 177, end: 185, text: 'みんな、おつかれー！ / 最後はこれで、締めくくろう！' },
-  { kind: 'outro', start: 201, end: 210.1, text: '收尾、署名' },
+  // 时间沿用参考视频；文字是自制版（follow me）的设计，见 docs/视频结构与生成提示词.md
+  { kind: 'intro', start: 0, end: 5, text: '' },
+  { kind: 'intro', start: 5, end: 9, text: 'follow me' },
+  { kind: 'intro', start: 9, end: 13, text: 'WATCH / MOVE / ON THE BEAT / ON THE BEAT' },
+  { kind: 'intro', start: 13, end: 15, text: 'YOUR TURN!' },
+  { kind: 'count', start: 15, end: 17, text: '3 / 2 / 1 / GO!' },
+  { kind: 'interlude', start: 65, end: 73, text: "NICE! / YOU'RE GETTING IT! / ONE MORE ROUND?" },
+  { kind: 'interlude', start: 121, end: 129, text: 'AMAZING! / LEVEL UP!' },
+  { kind: 'interlude', start: 177, end: 185, text: 'GREAT JOB, EVERYONE! / ONE LAST MOVE!' },
+  { kind: 'outro', start: 201, end: 210.1, text: 'follow me' },
 ];
 
-// [动作 id, 日文, 英文, 示范卡开始, 实拍开始, 实拍结束, 三个镜头 [开始, 画面, 音效]]
+// [动作 id, 屏幕上的英文名, 中文, 示范卡开始, 实拍开始, 实拍结束, 三个镜头 [开始, 画面, 音效]]
 const chapters = [
-  ['chop', 'おろす', 'CHOP IT', 17, 21, 33, [
+  ['chop', 'CHOP!', '劈下', 17, 21, 33, [
     [21, '菜刀切黄瓜', 'slice'], [25, '煎蛋撒胡椒', 'pepper'], [29, '锤钉子进木板', 'hammer']]],
-  ['pull', 'ひっぱる', 'PULL IT', 33, 37, 49, [
+  ['pull', 'PULL!', '拉', 33, 37, 49, [
     [37, '拉起百叶窗', 'blind'], [41, '拉卷纸', 'paper'], [45, '拉床头灯绳开关', 'switch']]],
-  ['flick', 'はらう', 'FLICK IT', 49, 53, 65, [
+  ['flick', 'FLICK!', '拂', 49, 53, 65, [
     [53, '乒乓球回球', 'pingpong'], [57, '拂动树叶甩水', 'splash'], [61, '把桌面图标扫走', 'swipe']]],
-  ['andback', 'まわす・もどす', 'TURN IT / AND BACK', 73, 77, 89, [
+  ['andback', 'TURN & BACK!', '拧、拧回', 73, 77, 89, [
     [77, '燃气灶旋钮点火', 'gas'], [81, '拧花洒开关', 'shower'], [85, '视频进度条倒回', 'rewind']]],
-  ['squeeze', 'にぎる', 'SQUEEZE IT', 89, 93, 105, [
+  ['squeeze', 'SQUEEZE!', '握', 89, 93, 105, [
     [93, '握喷壶喷水雾', 'spray'], [97, '订书机订纸', 'staple'], [101, '挤牙膏', 'squish']]],
-  ['point', 'ゆびさす', 'POINT IT', 105, 109, 121, [
+  ['point', 'POINT!', '指', 105, 109, 121, [
     [109, '按公交"下车"按钮', 'bell'], [113, '教室里举手', 'pop'], [117, '投飞镖', 'dart']]],
-  ['tap', '交互におろす', 'TAP IT', 129, 132.87, 145, [
+  ['tap', 'LEFT, RIGHT!', '左右交替敲', 129, 132.87, 145, [
     [132.87, '给老人捶肩', 'thud'], [136.87, '敲太鼓', 'taiko'], [140.83, '演唱会挥荧光棒', 'sparkle']]],
-  ['shake', 'ふる', 'SHAKE IT', 145, 149, 161, [
+  ['shake', 'SHAKE!', '摇', 145, 149, 161, [
     [149, '蛋糕上筛糖粉', 'sugar'], [153, '扇炭火', 'fan'], [157, '摇拨浪鼓逗婴儿', 'rattle']]],
-  ['rub', 'こする', 'RUB IT', 161, 165, 177, [
+  ['rub', 'RUB!', '搓', 161, 165, 177, [
     [165, '钻木取火', 'crackle'], [169, '雪地里搓手取暖', 'rub'], [173, '搓手后打喷嚏', 'achoo']]],
-  ['wave', '大きく手を振る', 'WAVE IT', 185, 189, 201, [
+  ['wave', 'WAVE!', '大幅挥手', 185, 189, 201, [
     [189, '擦黑板', 'erase'], [193, '孩子们从窗口挥手', 'chime'], [197, '全景挥手告别', 'chime']]],
 ];
 
 // 每段多少拍一个动作、从段内第几拍开始。
 // 看画面：示范卡和实拍都是每 2 拍（1 秒）一次，前半拍抬手，后半拍（x.5 秒）做下去、出结果。
-// 太鼓（交互におろす）左右手交替，每拍一下。
+// 太鼓段（LEFT, RIGHT!）左右手交替，每拍一下。
 const RHYTHM = { tap: { every: 1, from: 0 } };
 const DEFAULT_RHYTHM = { every: 2, from: 1 };
 
@@ -64,13 +64,13 @@ for (const [action, , , , start, end, scenes] of chapters) {
 
 const chart = {
   id: 'doit-ref',
-  title: 'DO IT!（参考片段，仅本地开发用）',
+  title: 'follow me（画面暂用参考片段，仅本地开发）',
   video: '/ref/doit.mp4',
   bpm: BPM,
   offset: OFFSET,
   segments,
-  chapters: chapters.map(([action, ja, en, cardStart, playStart, playEnd, scenes]) => ({
-    action, ja, en, cardStart, playStart, playEnd,
+  chapters: chapters.map(([action, name, zh, cardStart, playStart, playEnd, scenes]) => ({
+    action, name, zh, cardStart, playStart, playEnd,
     scenes: scenes.map(([start, desc, sfx]) => ({ start, desc, sfx })),
   })),
   notes,

@@ -11,7 +11,7 @@ export interface Scene { start: number; desc: string; sfx: SfxId }
 export interface Segment { kind: 'intro' | 'count' | 'interlude' | 'outro'; start: number; end: number; text: string }
 
 export interface Chapter {
-  action: ActionId; ja: string; en: string;
+  action: ActionId; name: string; zh: string;
   cardStart: number; playStart: number; playEnd: number;
   scenes: Scene[];
 }

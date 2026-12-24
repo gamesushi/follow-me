@@ -1,6 +1,6 @@
 {
  "id": "doit-ref",
- "title": "DO IT!（参考片段，仅本地开发用）",
+ "title": "follow me（画面暂用参考片段，仅本地开发）",
  "video": "/ref/doit.mp4",
  "bpm": 120,
  "offset": 0.038,
@@ -8,69 +8,63 @@
   {
    "kind": "intro",
    "start": 0,
-   "end": 3,
-   "text": "片名与制作名单"
-  },
-  {
-   "kind": "intro",
-   "start": 3,
    "end": 5,
-   "text": "（黑场）"
+   "text": ""
   },
   {
    "kind": "intro",
    "start": 5,
    "end": 9,
-   "text": "DO IT!"
+   "text": "follow me"
   },
   {
    "kind": "intro",
    "start": 9,
    "end": 13,
-   "text": "映像にあわせて、うごいてみよう！"
+   "text": "WATCH / MOVE / ON THE BEAT / ON THE BEAT"
   },
   {
    "kind": "intro",
    "start": 13,
    "end": 15,
-   "text": "ARE YOU READY?"
+   "text": "YOUR TURN!"
   },
   {
    "kind": "count",
    "start": 15,
    "end": 17,
-   "text": "ONE! TWO! THREE! FOUR!"
+   "text": "3 / 2 / 1 / GO!"
   },
   {
    "kind": "interlude",
    "start": 65,
    "end": 73,
-   "text": "GREAT! / なかなかいいんじゃなーい？ / もういっかいいくよー？"
+   "text": "NICE! / YOU'RE GETTING IT! / ONE MORE ROUND?"
   },
   {
    "kind": "interlude",
    "start": 121,
    "end": 129,
-   "text": "すーばらしいじゃーん！ / レベルアップしていくぜー？"
+   "text": "AMAZING! / LEVEL UP!"
   },
   {
    "kind": "interlude",
    "start": 177,
    "end": 185,
-   "text": "みんな、おつかれー！ / 最後はこれで、締めくくろう！"
+   "text": "GREAT JOB, EVERYONE! / ONE LAST MOVE!"
   },
   {
    "kind": "outro",
    "start": 201,
    "end": 210.1,
-   "text": "收尾、署名"
+   "text": "follow me"
   }
  ],
  "chapters": [
   {
    "action": "chop",
-   "ja": "おろす",
-   "en": "CHOP IT",
+   "name": "CHOP!",
+   "zh": "劈下",
    "cardStart": 17,
    "playStart": 21,
    "playEnd": 33,
@@ -94,8 +88,8 @@
   },
   {
    "action": "pull",
-   "ja": "ひっぱる",
-   "en": "PULL IT",
+   "name": "PULL!",
+   "zh": "拉",
    "cardStart": 33,
    "playStart": 37,
    "playEnd": 49,
@@ -119,8 +113,8 @@
   },
   {
    "action": "flick",
-   "ja": "はらう",
-   "en": "FLICK IT",
+   "name": "FLICK!",
+   "zh": "拂",
    "cardStart": 49,
    "playStart": 53,
    "playEnd": 65,
@@ -144,8 +138,8 @@
   },
   {
    "action": "andback",
-   "ja": "まわす・もどす",
-   "en": "TURN IT / AND BACK",
+   "name": "TURN & BACK!",
+   "zh": "拧、拧回",
    "cardStart": 73,
    "playStart": 77,
    "playEnd": 89,
@@ -169,8 +163,8 @@
   },
   {
    "action": "squeeze",
-   "ja": "にぎる",
-   "en": "SQUEEZE IT",
+   "name": "SQUEEZE!",
+   "zh": "握",
    "cardStart": 89,
    "playStart": 93,
    "playEnd": 105,
@@ -194,8 +188,8 @@
   },
   {
    "action": "point",
-   "ja": "ゆびさす",
-   "en": "POINT IT",
+   "name": "POINT!",
+   "zh": "指",
    "cardStart": 105,
    "playStart": 109,
    "playEnd": 121,
@@ -219,8 +213,8 @@
   },
   {
    "action": "tap",
-   "ja": "交互におろす",
-   "en": "TAP IT",
+   "name": "LEFT, RIGHT!",
+   "zh": "左右交替敲",
    "cardStart": 129,
    "playStart": 132.87,
    "playEnd": 145,
@@ -244,8 +238,8 @@
   },
   {
    "action": "shake",
-   "ja": "ふる",
-   "en": "SHAKE IT",
+   "name": "SHAKE!",
+   "zh": "摇",
    "cardStart": 145,
    "playStart": 149,
    "playEnd": 161,
@@ -269,8 +263,8 @@
   },
   {
    "action": "rub",
-   "ja": "こする",
-   "en": "RUB IT",
+   "name": "RUB!",
+   "zh": "搓",
    "cardStart": 161,
    "playStart": 165,
    "playEnd": 177,
@@ -294,8 +288,8 @@
   },
   {
    "action": "wave",
-   "ja": "大きく手を振る",
-   "en": "WAVE IT",
+   "name": "WAVE!",
+   "zh": "大幅挥手",
    "cardStart": 185,
    "playStart": 189,
    "playEnd": 201,
