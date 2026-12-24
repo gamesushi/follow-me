@@ -4,6 +4,68 @@
  "video": "/ref/doit.mp4",
  "bpm": 120,
  "offset": 0.038,
+ "segments": [
+  {
+   "kind": "intro",
+   "start": 0,
+   "end": 3,
+   "text": "片名与制作名单"
+  },
+  {
+   "kind": "intro",
+   "start": 3,
+   "end": 5,
+   "text": "（黑场）"
+  },
+  {
+   "kind": "intro",
+   "start": 5,
+   "end": 9,
+   "text": "DO IT!"
+  },
+  {
+   "kind": "intro",
+   "start": 9,
+   "end": 13,
+   "text": "映像にあわせて、うごいてみよう！"
+  },
+  {
+   "kind": "intro",
+   "start": 13,
+   "end": 15,
+   "text": "ARE YOU READY?"
+  },
+  {
+   "kind": "count",
+   "start": 15,
+   "end": 17,
+   "text": "ONE! TWO! THREE! FOUR!"
+  },
+  {
+   "kind": "interlude",
+   "start": 65,
+   "end": 73,
+   "text": "GREAT! / なかなかいいんじゃなーい？ / もういっかいいくよー？"
+  },
+  {
+   "kind": "interlude",
+   "start": 121,
+   "end": 129,
+   "text": "すーばらしいじゃーん！ / レベルアップしていくぜー？"
+  },
+  {
+   "kind": "interlude",
+   "start": 177,
+   "end": 185,
+   "text": "みんな、おつかれー！ / 最後はこれで、締めくくろう！"
+  },
+  {
+   "kind": "outro",
+   "start": 201,
+   "end": 210.1,
+   "text": "收尾、署名"
+  }
+ ],
  "chapters": [
   {
    "action": "chop",
@@ -11,7 +73,24 @@
    "en": "CHOP IT",
    "cardStart": 17,
    "playStart": 21,
-   "playEnd": 33
+   "playEnd": 33,
+   "scenes": [
+    {
+     "start": 21,
+     "desc": "菜刀切黄瓜",
+     "sfx": "slice"
+    },
+    {
+     "start": 25,
+     "desc": "煎蛋撒胡椒",
+     "sfx": "pepper"
+    },
+    {
+     "start": 29,
+     "desc": "锤钉子进木板",
+     "sfx": "hammer"
+    }
+   ]
   },
   {
    "action": "pull",
@@ -19,7 +98,24 @@
    "en": "PULL IT",
    "cardStart": 33,
    "playStart": 37,
-   "playEnd": 49
+   "playEnd": 49,
+   "scenes": [
+    {
+     "start": 37,
+     "desc": "拉起百叶窗",
+     "sfx": "blind"
+    },
+    {
+     "start": 41,
+     "desc": "拉卷纸",
+     "sfx": "paper"
+    },
+    {
+     "start": 45,
+     "desc": "拉床头灯绳开关",
+     "sfx": "switch"
+    }
+   ]
   },
   {
    "action": "flick",
@@ -27,15 +123,49 @@
    "en": "FLICK IT",
    "cardStart": 49,
    "playStart": 53,
-   "playEnd": 65
+   "playEnd": 65,
+   "scenes": [
+    {
+     "start": 53,
+     "desc": "乒乓球回球",
+     "sfx": "pingpong"
+    },
+    {
+     "start": 57,
+     "desc": "拂动树叶甩水",
+     "sfx": "splash"
+    },
+    {
+     "start": 61,
+     "desc": "把桌面图标扫走",
+     "sfx": "swipe"
+    }
+   ]
   },
   {
    "action": "andback",
-   "ja": "もどす",
-   "en": "AND BACK",
+   "ja": "まわす・もどす",
+   "en": "TURN IT / AND BACK",
    "cardStart": 73,
    "playStart": 77,
-   "playEnd": 89
+   "playEnd": 89,
+   "scenes": [
+    {
+     "start": 77,
+     "desc": "燃气灶旋钮点火",
+     "sfx": "gas"
+    },
+    {
+     "start": 81,
+     "desc": "拧花洒开关",
+     "sfx": "shower"
+    },
+    {
+     "start": 85,
+     "desc": "视频进度条倒回",
+     "sfx": "rewind"
+    }
+   ]
   },
   {
    "action": "squeeze",
@@ -43,7 +173,24 @@
    "en": "SQUEEZE IT",
    "cardStart": 89,
    "playStart": 93,
-   "playEnd": 105
+   "playEnd": 105,
+   "scenes": [
+    {
+     "start": 93,
+     "desc": "握喷壶喷水雾",
+     "sfx": "spray"
+    },
+    {
+     "start": 97,
+     "desc": "订书机订纸",
+     "sfx": "staple"
+    },
+    {
+     "start": 101,
+     "desc": "挤牙膏",
+     "sfx": "squish"
+    }
+   ]
   },
   {
    "action": "point",
@@ -51,15 +198,49 @@
    "en": "POINT IT",
    "cardStart": 105,
    "playStart": 109,
-   "playEnd": 121
+   "playEnd": 121,
+   "scenes": [
+    {
+     "start": 109,
+     "desc": "按公交\"下车\"按钮",
+     "sfx": "bell"
+    },
+    {
+     "start": 113,
+     "desc": "教室里举手",
+     "sfx": "pop"
+    },
+    {
+     "start": 117,
+     "desc": "投飞镖",
+     "sfx": "dart"
+    }
+   ]
   },
   {
    "action": "tap",
    "ja": "交互におろす",
    "en": "TAP IT",
    "cardStart": 129,
-   "playStart": 133,
-   "playEnd": 145
+   "playStart": 132.87,
+   "playEnd": 145,
+   "scenes": [
+    {
+     "start": 132.87,
+     "desc": "给老人捶肩",
+     "sfx": "thud"
+    },
+    {
+     "start": 136.87,
+     "desc": "敲太鼓",
+     "sfx": "taiko"
+    },
+    {
+     "start": 140.83,
+     "desc": "演唱会挥荧光棒",
+     "sfx": "sparkle"
+    }
+   ]
   },
   {
    "action": "shake",
@@ -67,7 +248,24 @@
    "en": "SHAKE IT",
    "cardStart": 145,
    "playStart": 149,
-   "playEnd": 161
+   "playEnd": 161,
+   "scenes": [
+    {
+     "start": 149,
+     "desc": "蛋糕上筛糖粉",
+     "sfx": "sugar"
+    },
+    {
+     "start": 153,
+     "desc": "扇炭火",
+     "sfx": "fan"
+    },
+    {
+     "start": 157,
+     "desc": "摇拨浪鼓逗婴儿",
+     "sfx": "rattle"
+    }
+   ]
   },
   {
    "action": "rub",
@@ -75,7 +273,24 @@
    "en": "RUB IT",
    "cardStart": 161,
    "playStart": 165,
-   "playEnd": 177
+   "playEnd": 177,
+   "scenes": [
+    {
+     "start": 165,
+     "desc": "钻木取火",
+     "sfx": "crackle"
+    },
+    {
+     "start": 169,
+     "desc": "雪地里搓手取暖",
+     "sfx": "rub"
+    },
+    {
+     "start": 173,
+     "desc": "搓手后打喷嚏",
+     "sfx": "achoo"
+    }
+   ]
   },
   {
    "action": "wave",
@@ -83,537 +298,686 @@
    "en": "WAVE IT",
    "cardStart": 185,
    "playStart": 189,
-   "playEnd": 201
+   "playEnd": 201,
+   "scenes": [
+    {
+     "start": 189,
+     "desc": "擦黑板",
+     "sfx": "erase"
+    },
+    {
+     "start": 193,
+     "desc": "孩子们从窗口挥手",
+     "sfx": "chime"
+    },
+    {
+     "start": 197,
+     "desc": "全景挥手告别",
+     "sfx": "chime"
+    }
+   ]
   }
  ],
  "notes": [
   {
    "t": 21.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "slice"
   },
   {
    "t": 22.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "slice"
   },
   {
    "t": 23.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "slice"
   },
   {
    "t": 24.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "slice"
   },
   {
    "t": 25.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "pepper"
   },
   {
    "t": 26.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "pepper"
   },
   {
    "t": 27.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "pepper"
   },
   {
    "t": 28.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "pepper"
   },
   {
    "t": 29.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "hammer"
   },
   {
    "t": 30.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "hammer"
   },
   {
    "t": 31.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "hammer"
   },
   {
    "t": 32.538,
-   "action": "chop"
+   "action": "chop",
+   "sfx": "hammer"
   },
   {
    "t": 37.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "blind"
   },
   {
    "t": 38.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "blind"
   },
   {
    "t": 39.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "blind"
   },
   {
    "t": 40.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "blind"
   },
   {
    "t": 41.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "paper"
   },
   {
    "t": 42.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "paper"
   },
   {
    "t": 43.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "paper"
   },
   {
    "t": 44.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "paper"
   },
   {
    "t": 45.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "switch"
   },
   {
    "t": 46.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "switch"
   },
   {
    "t": 47.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "switch"
   },
   {
    "t": 48.538,
-   "action": "pull"
+   "action": "pull",
+   "sfx": "switch"
   },
   {
    "t": 53.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "pingpong"
   },
   {
    "t": 54.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "pingpong"
   },
   {
    "t": 55.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "pingpong"
   },
   {
    "t": 56.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "pingpong"
   },
   {
    "t": 57.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "splash"
   },
   {
    "t": 58.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "splash"
   },
   {
    "t": 59.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "splash"
   },
   {
    "t": 60.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "splash"
   },
   {
    "t": 61.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "swipe"
   },
   {
    "t": 62.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "swipe"
   },
   {
    "t": 63.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "swipe"
   },
   {
    "t": 64.538,
-   "action": "flick"
+   "action": "flick",
+   "sfx": "swipe"
   },
   {
    "t": 77.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "gas"
   },
   {
    "t": 78.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "gas"
   },
   {
    "t": 79.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "gas"
   },
   {
    "t": 80.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "gas"
   },
   {
    "t": 81.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "shower"
   },
   {
    "t": 82.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "shower"
   },
   {
    "t": 83.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "shower"
   },
   {
    "t": 84.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "shower"
   },
   {
    "t": 85.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "rewind"
   },
   {
    "t": 86.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "rewind"
   },
   {
    "t": 87.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "rewind"
   },
   {
    "t": 88.538,
-   "action": "andback"
+   "action": "andback",
+   "sfx": "rewind"
   },
   {
    "t": 93.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "spray"
   },
   {
    "t": 94.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "spray"
   },
   {
    "t": 95.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "spray"
   },
   {
    "t": 96.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "spray"
   },
   {
    "t": 97.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "staple"
   },
   {
    "t": 98.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "staple"
   },
   {
    "t": 99.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "staple"
   },
   {
    "t": 100.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "staple"
   },
   {
    "t": 101.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "squish"
   },
   {
    "t": 102.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "squish"
   },
   {
    "t": 103.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "squish"
   },
   {
    "t": 104.538,
-   "action": "squeeze"
+   "action": "squeeze",
+   "sfx": "squish"
   },
   {
    "t": 109.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "bell"
   },
   {
    "t": 110.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "bell"
   },
   {
    "t": 111.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "bell"
   },
   {
    "t": 112.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "bell"
   },
   {
    "t": 113.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "pop"
   },
   {
    "t": 114.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "pop"
   },
   {
    "t": 115.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "pop"
   },
   {
    "t": 116.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "pop"
   },
   {
    "t": 117.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "dart"
   },
   {
    "t": 118.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "dart"
   },
   {
    "t": 119.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "dart"
   },
   {
    "t": 120.538,
-   "action": "point"
+   "action": "point",
+   "sfx": "dart"
   },
   {
    "t": 133.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "thud"
   },
   {
    "t": 133.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "thud"
   },
   {
    "t": 134.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "thud"
   },
   {
    "t": 134.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "thud"
   },
   {
    "t": 135.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "thud"
   },
   {
    "t": 135.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "thud"
   },
   {
    "t": 136.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "thud"
   },
   {
    "t": 136.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "thud"
   },
   {
    "t": 137.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "taiko"
   },
   {
    "t": 137.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "taiko"
   },
   {
    "t": 138.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "taiko"
   },
   {
    "t": 138.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "taiko"
   },
   {
    "t": 139.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "taiko"
   },
   {
    "t": 139.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "taiko"
   },
   {
    "t": 140.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "taiko"
   },
   {
    "t": 140.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "taiko"
   },
   {
    "t": 141.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "sparkle"
   },
   {
    "t": 141.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "sparkle"
   },
   {
    "t": 142.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "sparkle"
   },
   {
    "t": 142.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "sparkle"
   },
   {
    "t": 143.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "sparkle"
   },
   {
    "t": 143.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "sparkle"
   },
   {
    "t": 144.038,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "sparkle"
   },
   {
    "t": 144.538,
-   "action": "tap"
+   "action": "tap",
+   "sfx": "sparkle"
   },
   {
    "t": 149.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "sugar"
   },
   {
    "t": 150.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "sugar"
   },
   {
    "t": 151.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "sugar"
   },
   {
    "t": 152.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "sugar"
   },
   {
    "t": 153.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "fan"
   },
   {
    "t": 154.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "fan"
   },
   {
    "t": 155.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "fan"
   },
   {
    "t": 156.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "fan"
   },
   {
    "t": 157.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "rattle"
   },
   {
    "t": 158.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "rattle"
   },
   {
    "t": 159.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "rattle"
   },
   {
    "t": 160.538,
-   "action": "shake"
+   "action": "shake",
+   "sfx": "rattle"
   },
   {
    "t": 165.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "crackle"
   },
   {
    "t": 166.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "crackle"
   },
   {
    "t": 167.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "crackle"
   },
   {
    "t": 168.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "crackle"
   },
   {
    "t": 169.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "rub"
   },
   {
    "t": 170.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "rub"
   },
   {
    "t": 171.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "rub"
   },
   {
    "t": 172.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "rub"
   },
   {
    "t": 173.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "achoo"
   },
   {
    "t": 174.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "achoo"
   },
   {
    "t": 175.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "achoo"
   },
   {
    "t": 176.538,
-   "action": "rub"
+   "action": "rub",
+   "sfx": "achoo"
   },
   {
    "t": 189.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "erase"
   },
   {
    "t": 190.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "erase"
   },
   {
    "t": 191.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "erase"
   },
   {
    "t": 192.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "erase"
   },
   {
    "t": 193.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "chime"
   },
   {
    "t": 194.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "chime"
   },
   {
    "t": 195.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "chime"
   },
   {
    "t": 196.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "chime"
   },
   {
    "t": 197.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "chime"
   },
   {
    "t": 198.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "chime"
   },
   {
    "t": 199.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "chime"
   },
   {
    "t": 200.538,
-   "action": "wave"
+   "action": "wave",
+   "sfx": "chime"
   }
  ]
 }

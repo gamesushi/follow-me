@@ -51,16 +51,6 @@ export class Judge {
     return out;
   }
 
-  /** 第一个还没判过的音符下标，全判完返回 -1 */
-  firstPending(): number {
-    return this.results.findIndex((r) => r === null);
-  }
-
-  /** 跟做模式：视频停住等玩家，做对了直接记这个音符 */
-  force(index: number, grade: Grade, delta: number): Judgement {
-    return this.record({ index, grade, delta });
-  }
-
   get total() { return this.notes.length; }
   get judged() { return this.counts.perfect + this.counts.good + this.counts.miss; }
 

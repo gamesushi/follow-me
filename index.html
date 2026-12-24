@@ -27,14 +27,11 @@
     <section id="menu" class="panel">
       <h1>Follow Me</h1>
       <p class="sub">M0 技术验证 · 参考片段仅本地开发用</p>
-      <label>玩法
-        <select id="mode">
-          <option value="gate">跟做模式：不做动作，视频就停住</option>
-          <option value="beat">节拍模式：视频一直放，按拍子打分</option>
-        </select>
-      </label>
       <label>从哪一段开始
         <select id="start-at"></select>
+      </label>
+      <label>音效音量 <b id="sfx-val">70</b>%
+        <input id="sfx" type="range" min="0" max="100" step="5" value="70" />
       </label>
       <label>延迟补偿 <b id="offset-val">0</b> ms
         <input id="offset" type="range" min="-300" max="500" step="10" value="0" />

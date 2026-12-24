@@ -19,8 +19,6 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff;
 
 #lane { position: absolute; left: 0; right: 0; bottom: 28px; height: 84px;
   background: linear-gradient(to bottom, rgba(0,0,0,.0), rgba(0,0,0,.65) 30%, rgba(0,0,0,.65) 70%, rgba(0,0,0,0)); }
-#hitline.waiting { border-color: #FFE066; box-shadow: 0 0 0 6px rgba(255,224,102,.35); animation: breathe 1s ease-in-out infinite; }
-@keyframes breathe { 50% { box-shadow: 0 0 0 14px rgba(255,224,102,.1); } }
 #hitline { position: absolute; left: 18%; top: 8px; bottom: 8px; width: 68px; margin-left: -34px;
   border: 3px solid rgba(255,255,255,.9); border-radius: 50%; }
 #notes { position: absolute; inset: 0; }
@@ -34,7 +32,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff;
 #grade.perfect { color: #FFE066; } #grade.good { color: #7CFFB2; } #grade.miss { color: #aaa; }
 #grade.pop { animation: pop .3s ease-out; }
 @keyframes pop { from { transform: translateX(-50%) scale(1.5); } to { transform: translateX(-50%) scale(1); } }
-@media (prefers-reduced-motion: reduce) { #grade.pop, #hitline.waiting { animation: none; } .note.hit { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #grade.pop { animation: none; } .note.hit { transition: none; } }
 
 #debug { position: absolute; left: 16px; top: 170px; font: 12px/1.5 ui-monospace, Menlo, monospace;
   background: rgba(0,0,0,.7); padding: 8px 10px; border-radius: 6px; white-space: pre; }

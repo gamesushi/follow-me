@@ -1,4 +1,5 @@
-import { ACTIONS, matches } from './actions';
+import { ACTIONS } from './actions';
+import { playSfx, setSfxVolume, sfxLog, unlockSfx } from './sfx';
 import { estimateOffset, Metronome } from './calibrate';
 import { SongClock } from './clock';
 import { MotionDetector } from './detector';
@@ -16,17 +17,14 @@ const notesEl = $('notes'), gradeEl = $('grade');
 const msg = $('msg');
 const offsetInput = $<HTMLInputElement>('offset');
 const startSel = $<HTMLSelectElement>('start-at');
-const modeSel = $<HTMLSelectElement>('mode');
-modeSel.value = localStorage.getItem('fm.mode') ?? 'gate';
-modeSel.onchange = () => localStorage.setItem('fm.mode', modeSel.value);
-
-/**
- * 跟做模式：在动作点前这么多秒停住视频（负数 = 提前）。
- * 要在"结果"出现前停，否则黄瓜已经切开了才等人。
- */
-const GATE_AT = -0.08;
-/** 停住后这么快做到，仍算 Perfect（识别本身要 0.1-0.2 秒） */
-const GATE_PERFECT_MS = 350;
+const sfxInput = $<HTMLInputElement>('sfx');
+sfxInput.value = localStorage.getItem('fm.sfx') ?? '70';
+const applySfxVol = () => {
+  $('sfx-val').textContent = sfxInput.value;
+  localStorage.setItem('fm.sfx', sfxInput.value);
+  setSfxVolume(Number(sfxInput.value) / 100);
+};
+sfxInput.oninput = applySfxVol;
 
 const LOOKAHEAD = 2.0; // 提前几秒让音符出现
 const HIT_X = 0.18; // 判定圈在屏幕宽度的位置
@@ -131,12 +129,6 @@ interface Game {
   keyboard: boolean;
   deltas: number[];
   running: boolean;
-  /** 跟做模式 */
-  gate: boolean;
-  /** 正在等玩家做的音符下标 */
-  waiting: number | null;
-  waitStart: number;
-  waitTotalMs: number;
 }
 let game: Game | null = null;
 
@@ -160,8 +152,9 @@ function startGame(keyboard: boolean) {
   detector = new MotionDetector();
   const g: Game = {
     judge, clock: new SongClock(song), noteEls, keyboard, deltas: [], running: true,
-    gate: modeSel.value === 'gate', waiting: null, waitStart: 0, waitTotalMs: 0,
   };
+  unlockSfx();
+  applySfxVol();
   game = g;
   onEvent = (e) => {
     if (!g.running || g.keyboard) return;
@@ -175,42 +168,20 @@ function startGame(keyboard: boolean) {
 }
 
 function applyHit(g: Game, songT: number, e: MotionEvent) {
-  if (g.waiting !== null) {
-    const i = g.waiting;
-    const ok = matches(g.judge.notes[i].action, e);
-    if (ok) {
-      const waited = performance.now() - g.waitStart;
-      const j = g.judge.force(i, waited <= GATE_PERFECT_MS ? 'perfect' : 'good', waited / 1000 + GATE_AT);
-      showJudgement(g, j);
-      resume(g);
-    }
-    lastEventInfo = `${e.hand} ${e.axis}${e.dir > 0 ? '+' : '-'} 移动${e.travel.toFixed(2)} → ${ok ? '等到了，继续播放' : '动作不对'}`;
-    return;
-  }
   const j = g.judge.hit(songT, e);
-  if (j) showJudgement(g, j);
+  if (j) {
+    showJudgement(g, j);
+    // 只有做对了才响：视频、音乐、喊拍一直放，音效跟着玩家
+    playSfx(g.judge.notes[j.index].sfx);
+  }
   lastEventInfo = `${e.hand} ${e.axis}${e.dir > 0 ? '+' : '-'} 移动${e.travel.toFixed(2)} → ${j ? `${j.grade} ${(j.delta * 1000).toFixed(0)}ms` : '没对上'}`;
 }
 let lastEventInfo = '';
 
-function pauseFor(g: Game, i: number) {
-  g.waiting = i;
-  g.waitStart = performance.now();
-  song.pause();
-  $('hitline').classList.add('waiting');
-}
-
-function resume(g: Game) {
-  g.waitTotalMs += performance.now() - g.waitStart;
-  g.waiting = null;
-  $('hitline').classList.remove('waiting');
-  song.play().catch(() => {});
-}
-
 function showJudgement(g: Game, j: Judgement) {
   const el = g.noteEls[j.index];
   el.classList.add(j.grade === 'miss' ? 'miss' : 'hit');
-  if (j.grade !== 'miss' && g.waiting === null) g.deltas.push(j.delta * 1000);
+  if (j.grade !== 'miss') g.deltas.push(j.delta * 1000);
   gradeEl.textContent = j.grade === 'perfect' ? 'Perfect' : j.grade === 'good' ? 'Good' : 'Miss';
   gradeEl.className = '';
   void gradeEl.offsetWidth;
@@ -226,14 +197,8 @@ function frame() {
   const g = game;
   if (!g || !g.running) return;
   const t = g.clock.now();
-  if (g.gate) {
-    // 跟做模式：不判 Miss，过了动作点还没做就停住等
-    const i = g.judge.firstPending();
-    if (g.waiting === null && i >= 0 && t >= g.judge.notes[i].t + GATE_AT) pauseFor(g, i);
-  } else {
-    // 识别有延迟，晚 0.25 秒再判 Miss，给迟到的事件留时间
-    for (const j of g.judge.sweep(t - 0.25)) showJudgement(g, j);
-  }
+  // 识别有延迟，晚 0.25 秒再判 Miss，给迟到的事件留时间
+  for (const j of g.judge.sweep(t - 0.25)) showJudgement(g, j);
 
   // 音符位置
   const w = window.innerWidth;
@@ -250,9 +215,8 @@ function frame() {
   const c = currentChapter(t);
   $('verb-ja').textContent = c?.ja ?? '';
   $('verb-en').textContent = c?.en ?? '';
-  $('verb-hint').textContent = g.waiting !== null
-    ? `做「${ACTIONS[g.judge.notes[g.waiting].action].label}」，视频才会继续`
-    : !c ? '' : t < c.playStart ? `看示范：${ACTIONS[c.action].label}` : `跟着拍子${ACTIONS[c.action].label}！`;
+  const scene = c ? [...c.scenes].reverse().find((s) => t >= s.start) : undefined;
+  $('verb-hint').textContent = !c ? '' : t < c.playStart ? `看示范：${ACTIONS[c.action].label}` : `${scene?.desc ?? ''}：跟着拍子${ACTIONS[c.action].label}！`;
 
   $('score').textContent = String(g.judge.score);
   $('combo').textContent = g.judge.combo >= 3 ? `${g.judge.combo} 连击` : '';
@@ -260,7 +224,7 @@ function frame() {
   if (!debug.hidden) {
     const med = median(g.deltas);
     debug.textContent = [
-      `歌曲时间 ${t.toFixed(2)}s  ${g.gate ? '跟做' : '节拍'}  ${g.keyboard ? '键盘' : '摄像头'}${g.waiting !== null ? '  ⏸ 等待中' : ''}`,
+      `歌曲时间 ${t.toFixed(2)}s  ${g.keyboard ? '键盘' : '摄像头'}`,
       `识别 ${poseStats.fps.toFixed(0)} fps，每帧 ${poseStats.inferMs.toFixed(1)} ms`,
       `延迟补偿 ${offsetMs} ms`,
       `偏差中位数 ${isNaN(med) ? '-' : med.toFixed(0)} ms（正数=做晚了） 样本 ${g.deltas.length}`,
@@ -270,7 +234,7 @@ function frame() {
   }
 
   const last = g.judge.notes.at(-1);
-  if (g.waiting === null && (song.ended || (last && t > last.t + 1.5))) { endGame(); return; }
+  if (song.ended || (last && t > last.t + 1.5)) { endGame(); return; }
   requestAnimationFrame(frame);
 }
 
@@ -278,9 +242,7 @@ function endGame() {
   const g = game;
   if (!g) return;
   g.running = false;
-  if (g.waiting !== null) resume(g);
   g.clock.stop();
-  $('hitline').classList.remove('waiting');
   song.pause();
   hud.hidden = true;
   onEvent = null;
@@ -291,7 +253,6 @@ function endGame() {
     ['分数', `${j.score} / ${j.total * 100}`],
     ['Perfect', j.counts.perfect], ['Good', j.counts.good], ['Miss', j.counts.miss],
     ['最大连击', j.maxCombo],
-    ...(g.gate ? [['视频停下来等你的总时间', `${(g.waitTotalMs / 1000).toFixed(1)} 秒`]] : []),
     ['偏差中位数（正数=做晚了）', isNaN(med) ? '-' : `${med.toFixed(0)} ms`],
   ].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
   result.hidden = false;
@@ -320,6 +281,7 @@ window.addEventListener('keydown', (ev) => {
 (window as unknown as { __fm: unknown }).__fm = {
   get game() { return game; },
   get chart() { return chart; },
+  sfxLog,
 };
 
 init();

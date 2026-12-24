@@ -2,17 +2,24 @@ export type ActionId =
   | 'chop' | 'pull' | 'flick' | 'andback' | 'squeeze'
   | 'point' | 'tap' | 'shake' | 'rub' | 'wave';
 
-export interface Note { t: number; action: ActionId }
+import type { SfxId } from './sfx';
+
+export interface Note { t: number; action: ActionId; sfx?: SfxId }
+
+export interface Scene { start: number; desc: string; sfx: SfxId }
+
+export interface Segment { kind: 'intro' | 'count' | 'interlude' | 'outro'; start: number; end: number; text: string }
 
 export interface Chapter {
   action: ActionId; ja: string; en: string;
   cardStart: number; playStart: number; playEnd: number;
+  scenes: Scene[];
 }
 
 export interface Chart {
   id: string; title: string; video: string;
   bpm: number; offset: number;
-  chapters: Chapter[]; notes: Note[];
+  segments: Segment[]; chapters: Chapter[]; notes: Note[];
 }
 
 /** 一次"动作到位"的瞬间。t 为 performance.now() 毫秒。 */
