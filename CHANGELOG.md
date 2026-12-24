@@ -1,5 +1,13 @@
 # 修改记录
 
+## 0.3.4 · 2026-12-24 · 开场讲解，拼成 16 秒开场
+
+- 讲解原片 `assets/video/explain_gemini_raw.mp4`：10 秒，720p 24fps。
+  拍点：手劈和三样一起跳的声音在 2.5 / 3.0 / 3.5 / 4.5 / 5.0 / 5.5 / 6.5 / 7.0 / 7.5 秒，偏差 ≤ 27 毫秒，不用变速。
+  问题：0.5–2 秒球分成了两个；8–10 秒静止（已剪掉）；开头有 0.12 秒空白（已剪掉）。
+- 产出 `assets/video/intro_full_16s.mp4`：开场 0–6 秒 + 讲解 8 秒 + 开场 6–8 秒，16.00 秒，1080p60，无声。
+- 产出 `assets/video/intro_full_16s_preview.mp4`：嗒声 + 叠加字（follow me / WATCH / MOVE / ON THE BEAT / COPY THE MOVES! / YOUR TURN! / 3 2 1 GO!）。
+
 ## 0.3.3 · 2026-12-24 · 第二版开场视频
 
 - 原片 `assets/video/intro_gemini_raw2.mp4`：10 秒，720p 24fps。节奏约 122 BPM，基本对了；
