@@ -5,6 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import ffmpeg from 'ffmpeg-static';
+import { writeBeatTrack } from './beat-track.mjs';
 
 const V = 'assets/video';
 const FONT = '/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf';
@@ -43,6 +44,19 @@ const segments = [
   { kind: 'count', start: 14, end: 16, text: '3 / 2 / 1 / GO!' },
 ];
 
+const CLIP_DUR = [16, 4, 4, 4, 4];
+
+// 1 倍速时画面上"有动作"的时刻（重音）和"抬手"的时刻（轻音）
+const range = (a, b, step) => { const o = []; for (let t = a; t <= b + 1e-9; t += step) o.push(+t.toFixed(3)); return o; };
+const STRONG = [
+  ...range(0.5, 6.0, 0.5),    // 开场：圆点每拍落地、脚印每拍发光
+  ...range(6.5, 13.5, 0.5),   // 讲解：眼睛看、手劈、彩纸、一起跳，都是每拍一下
+  ...range(14, 15.5, 0.5),    // 3 / 2 / 1 / GO!
+  ...range(16.5, 19.5, 1),    // 示范卡：每秒劈一下（以后的人形示范也按这个）
+  ...range(20.5, 31.5, 1),    // 三个镜头：刀、胡椒、锤子落下
+];
+const SOFT = [...range(16, 19, 1), ...range(20, 31, 1)];
+
 const r3 = (x) => +x.toFixed(3);
 const list = [];
 for (const [speed, suffix, label] of SPEEDS) {
@@ -51,17 +65,14 @@ for (const [speed, suffix, label] of SPEEDS) {
   const dur = 32 / speed;
   const out = `${V}/ch1_own${suffix}.mp4`;
 
-  // 鼓点占位：每拍底鼓，2、4 拍拍手，每半拍一下踩镲
+  // 鼓点占位：重音（底鼓 + 拍手）只放在画面上有动作的时刻，抬手的时刻放轻踩镲
   const music = `${V}/_beat_placeholder${suffix}.wav`;
-  const B = beat.toFixed(6), B2 = (beat * 2).toFixed(6), H = (beat / 2).toFixed(6);
-  run(['-f', 'lavfi', '-i',
-    `aevalsrc='0.8*sin(2*PI*(55+90*exp(-25*mod(t,${B})))*mod(t,${B}))*exp(-9*mod(t,${B}))` +
-    `+0.25*(random(0)*2-1)*exp(-40*mod(t-${B},${B2}))*gte(mod(t,${B2}),${B})` +
-    `+0.06*(random(1)*2-1)*exp(-120*mod(t,${H}))':s=48000:d=${dur.toFixed(3)}`,
-    music]);
+  writeBeatTrack(music, dur, STRONG.map((t) => t / speed), SOFT.map((t) => t / speed));
+  void beat;
 
   const inputs = clips.flatMap((c) => ['-i', c]);
-  const norm = clips.map((_, i) => `[${i}:v]fps=60,scale=1920:1080,setsar=1,format=yuv420p,setpts=PTS-STARTPTS[v${i}]`);
+  // 每段剪成整数秒，避免多出的一两帧让后面的镜头越来越晚
+  const norm = clips.map((_, i) => `[${i}:v]fps=60,trim=duration=${CLIP_DUR[i]},setpts=PTS-STARTPTS,scale=1920:1080,setsar=1,format=yuv420p[v${i}]`);
   const cat = clips.map((_, i) => `[v${i}]`).join('') + `concat=n=${clips.length}:v=1:a=0,setpts=PTS/${speed},fps=60[v]`;
   run([...inputs, '-i', music, '-filter_complex', [...norm, cat].join(';'),
     '-map', '[v]', '-map', `${clips.length}:a`, '-c:v', 'libx264', '-crf', '18', '-c:a', 'aac', '-shortest', out]);
