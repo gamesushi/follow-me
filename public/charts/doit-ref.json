@@ -81,8 +81,8 @@
     },
     {
      "start": 29,
-     "desc": "锤钉子进木板",
-     "sfx": "hammer"
+     "desc": "打地鼠",
+     "sfx": "bonk"
     }
    ]
   },
@@ -356,22 +356,22 @@
   {
    "t": 29.538,
    "action": "chop",
-   "sfx": "hammer"
+   "sfx": "bonk"
   },
   {
    "t": 30.538,
    "action": "chop",
-   "sfx": "hammer"
+   "sfx": "bonk"
   },
   {
    "t": 31.538,
    "action": "chop",
-   "sfx": "hammer"
+   "sfx": "bonk"
   },
   {
    "t": 32.538,
    "action": "chop",
-   "sfx": "hammer"
+   "sfx": "bonk"
   },
   {
    "t": 37.538,

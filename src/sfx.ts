@@ -7,7 +7,7 @@ export type SfxId =
   | 'pingpong' | 'splash' | 'swipe' | 'gas' | 'shower' | 'rewind'
   | 'spray' | 'staple' | 'squish' | 'bell' | 'pop' | 'dart'
   | 'thud' | 'taiko' | 'sparkle' | 'sugar' | 'fan' | 'rattle'
-  | 'crackle' | 'rub' | 'achoo' | 'erase' | 'chime';
+  | 'crackle' | 'rub' | 'achoo' | 'erase' | 'chime' | 'bonk';
 
 let ctx: AudioContext | null = null;
 let noiseBuf: AudioBuffer | null = null;
@@ -105,6 +105,7 @@ const SFX: Record<SfxId, (t: number) => void> = {
   rub: (t) => noise(t, 0.22, { freq: 1200, q: 0.7, peak: 0.35, attack: 0.05 }),
   achoo: (t) => { noise(t, 0.08, { freq: 900, to: 1600, peak: 0.3, attack: 0.05 }); noise(t + 0.12, 0.25, { freq: 2200, to: 800, q: 1.5, peak: 0.7, attack: 0.005 }); },
   erase: (t) => { for (let i = 0; i < 3; i++) noise(t + i * 0.06, 0.05, { freq: 1500, q: 1, peak: 0.3, attack: 0.01 }); },
+  bonk: (t) => { tone(t, 420, 0.12, { type: 'triangle', to: 160, peak: 0.7 }); noise(t, 0.02, { type: 'lowpass', freq: 1500, peak: 0.4 }); [1760, 2349].forEach((f, i) => tone(t + 0.06 + i * 0.05, f, 0.12, { type: 'triangle', peak: 0.1 })); },
   chime: (t) => { tone(t, 1568, 0.4, { type: 'triangle', peak: 0.25 }); tone(t + 0.06, 2093, 0.4, { type: 'triangle', peak: 0.2 }); },
 };
 
