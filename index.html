@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Follow Me · M0</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="stage">
+    <video id="song" playsinline preload="auto"></video>
+
+    <canvas id="cam" width="320" height="240" hidden></canvas>
+
+    <div id="hud" hidden>
+      <div id="verb"><span id="verb-ja"></span><span id="verb-en"></span><span id="verb-hint"></span></div>
+      <div id="score-box"><div id="score">0</div><div id="combo"></div></div>
+      <div id="lane">
+        <div id="hitline"></div>
+        <div id="notes"></div>
+        <div id="grade"></div>
+      </div>
+    </div>
+
+    <div id="debug" hidden></div>
+
+    <section id="menu" class="panel">
+      <h1>Follow Me</h1>
+      <p class="sub">M0 技术验证 · 参考片段仅本地开发用</p>
+      <label>从哪一段开始
+        <select id="start-at"></select>
+      </label>
+      <label>延迟补偿 <b id="offset-val">0</b> ms
+        <input id="offset" type="range" min="-300" max="500" step="10" value="0" />
+      </label>
+      <div class="row">
+        <button id="btn-cam" class="primary">摄像头开始</button>
+        <button id="btn-key">键盘测试（空格 = 一下）</button>
+      </div>
+      <div class="row">
+        <button id="btn-cal">校准延迟（跟着嗒声拍手）</button>
+      </div>
+      <p id="msg" class="msg"></p>
+      <p class="tip">按 D 打开/关闭调试信息，Esc 结束本局。</p>
+    </section>
+
+    <section id="result" class="panel" hidden>
+      <h2>结算</h2>
+      <div id="rank"></div>
+      <table id="stats"></table>
+      <button id="btn-again" class="primary">再来一次</button>
+    </section>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

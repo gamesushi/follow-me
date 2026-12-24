@@ -1,0 +1,36 @@
+export type ActionId =
+  | 'chop' | 'pull' | 'flick' | 'andback' | 'squeeze'
+  | 'point' | 'tap' | 'shake' | 'rub' | 'wave';
+
+export interface Note { t: number; action: ActionId }
+
+export interface Chapter {
+  action: ActionId; ja: string; en: string;
+  cardStart: number; playStart: number; playEnd: number;
+}
+
+export interface Chart {
+  id: string; title: string; video: string;
+  bpm: number; offset: number;
+  chapters: Chapter[]; notes: Note[];
+}
+
+/** 一次"动作到位"的瞬间。t 为 performance.now() 毫秒。 */
+export interface MotionEvent {
+  t: number;
+  hand: 'L' | 'R' | 'both';
+  /** x 横向，y 纵向，r 伸臂，d 双手合拢 */
+  axis: 'x' | 'y' | 'r' | 'd';
+  /** 运动方向：x/y 为 +1(右/下) 或 -1；r/d 为 +1 伸出/-1 合拢 */
+  dir: 1 | -1;
+  /** 这一下动了多远（单位：肩宽） */
+  travel: number;
+  /** 结束时手相对两肩中点的位置（单位：肩宽，y 向下为正） */
+  pos: { x: number; y: number };
+  /** 结束时两手距离（单位：肩宽），看不到另一只手时为 Infinity */
+  handsDist: number;
+  /** 键盘测试模式产生的事件，可匹配任何动作 */
+  synthetic?: boolean;
+}
+
+export type Grade = 'perfect' | 'good' | 'miss';

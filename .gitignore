@@ -2,3 +2,6 @@ assets/ref/
 node_modules/
 dist/
 .DS_Store
+public/ref
+public/mediapipe/
+replay.png
