@@ -37,7 +37,7 @@ const scenes = [
   { start: 20, desc: '切黄瓜', sfx: 'slice', fx: [[0.58, 0.47], [0.56, 0.47], [0.54, 0.47], [0.52, 0.47]] },
   { start: 24, desc: '牛排撒胡椒', sfx: 'pepper', fx: [[0.56, 0.47], [0.56, 0.47], [0.56, 0.47], [0.56, 0.47]] },
   // 打地鼠：从视频里锤头落点量出来的
-  { start: 28, desc: '打地鼠', sfx: 'bonk', fx: [[0.30, 0.46], [0.58, 0.43], [0.39, 0.43], [0.59, 0.42]] },
+  { start: 28, desc: '打地鼠', sfx: 'bonk', fx: [[0.49, 0.48], [0.66, 0.47], [0.45, 0.62], [0.39, 0.58]] },
 ];
 const notes = scenes.flatMap((s) => s.fx.map(([x, y], k) => ({ t: s.start + 0.5 + k, action: 'chop', sfx: s.sfx, fx: { x, y } })));
 const chart = {
