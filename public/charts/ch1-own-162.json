@@ -1,0 +1,188 @@
+{
+ "id": "ch1-own-162",
+ "title": "follow me 第 1 段（自制，162 BPM（0.74 秒 1 下））",
+ "video": "/own/ch1_own-162.mp4",
+ "bpm": 162,
+ "offset": 0,
+ "segments": [
+  {
+   "kind": "intro",
+   "start": 0,
+   "end": 2.963,
+   "text": ""
+  },
+  {
+   "kind": "intro",
+   "start": 2.963,
+   "end": 4.444,
+   "text": "follow me"
+  },
+  {
+   "kind": "intro",
+   "start": 4.444,
+   "end": 5.926,
+   "text": "WATCH"
+  },
+  {
+   "kind": "intro",
+   "start": 5.926,
+   "end": 7.407,
+   "text": "MOVE"
+  },
+  {
+   "kind": "intro",
+   "start": 7.407,
+   "end": 8.889,
+   "text": "ON THE BEAT"
+  },
+  {
+   "kind": "intro",
+   "start": 8.889,
+   "end": 10.37,
+   "text": "COPY THE MOVES!"
+  },
+  {
+   "kind": "count",
+   "start": 10.37,
+   "end": 11.852,
+   "text": "3 / 2 / 1 / GO!"
+  }
+ ],
+ "chapters": [
+  {
+   "action": "chop",
+   "name": "CHOP!",
+   "zh": "劈下",
+   "cardStart": 11.852,
+   "playStart": 14.815,
+   "playEnd": 23.704,
+   "scenes": [
+    {
+     "start": 14.815,
+     "desc": "切黄瓜",
+     "sfx": "slice"
+    },
+    {
+     "start": 17.778,
+     "desc": "牛排撒胡椒",
+     "sfx": "pepper"
+    },
+    {
+     "start": 20.741,
+     "desc": "打地鼠",
+     "sfx": "bonk"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "t": 15.185,
+   "action": "chop",
+   "sfx": "slice",
+   "fx": {
+    "x": 0.58,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 15.926,
+   "action": "chop",
+   "sfx": "slice",
+   "fx": {
+    "x": 0.56,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 16.667,
+   "action": "chop",
+   "sfx": "slice",
+   "fx": {
+    "x": 0.54,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 17.407,
+   "action": "chop",
+   "sfx": "slice",
+   "fx": {
+    "x": 0.52,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 18.148,
+   "action": "chop",
+   "sfx": "pepper",
+   "fx": {
+    "x": 0.56,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 18.889,
+   "action": "chop",
+   "sfx": "pepper",
+   "fx": {
+    "x": 0.56,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 19.63,
+   "action": "chop",
+   "sfx": "pepper",
+   "fx": {
+    "x": 0.56,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 20.37,
+   "action": "chop",
+   "sfx": "pepper",
+   "fx": {
+    "x": 0.56,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 21.111,
+   "action": "chop",
+   "sfx": "bonk",
+   "fx": {
+    "x": 0.49,
+    "y": 0.48
+   }
+  },
+  {
+   "t": 21.852,
+   "action": "chop",
+   "sfx": "bonk",
+   "fx": {
+    "x": 0.66,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 22.593,
+   "action": "chop",
+   "sfx": "bonk",
+   "fx": {
+    "x": 0.45,
+    "y": 0.62
+   }
+  },
+  {
+   "t": 23.333,
+   "action": "chop",
+   "sfx": "bonk",
+   "fx": {
+    "x": 0.39,
+    "y": 0.58
+   }
+  }
+ ]
+}

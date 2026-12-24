@@ -75,6 +75,14 @@ async function loadChart(id: string) {
 
 async function init() {
   song.addEventListener('error', () => { msg.textContent = `视频加载失败：${chart?.video ?? ''}`; });
+  // 自制视频的各个速度版本
+  try {
+    const own: { id: string; label: string }[] = await (await fetch('/charts/own-list.json')).json();
+    chartSel.innerHTML = own.map((o) => `<option value="${o.id}">自制第 1 段 · ${o.label}</option>`).join('') +
+      `<option value="doit-ref">DO IT 参考（仅本地）</option>`;
+  } catch { /* 保留 HTML 里的默认选项 */ }
+  const saved = localStorage.getItem('fm.chart');
+  if (saved && [...chartSel.options].some((o) => o.value === saved)) chartSel.value = saved;
   await loadChart(chartSel.value);
 }
 
@@ -225,7 +233,8 @@ function segmentText(t: number): string {
   const s = chart.segments.find((x) => t >= x.start && t < x.end);
   if (!s || s.kind === 'outro') return '';
   const parts = s.text.split(' / ');
-  const step = s.kind === 'count' ? 0.5 : s.kind === 'intro' ? 1 : 2;
+  // 倒数平均分在整段里（变速版本也对）；开场 1 秒一句，过场 2 秒一句
+  const step = s.kind === 'count' ? (s.end - s.start) / parts.length : s.kind === 'intro' ? 1 : 2;
   return parts[Math.min(parts.length - 1, Math.floor((t - s.start) / step))] ?? '';
 }
 
