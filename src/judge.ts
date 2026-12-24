@@ -1,5 +1,6 @@
 import { matches } from './actions';
 import type { Grade, MotionEvent, Note } from './types';
+export type { Grade };
 
 export const WINDOWS = { perfect: 0.15, good: 0.3 };
 export const SCORE = { perfect: 100, good: 50, miss: 0 };
@@ -48,6 +49,16 @@ export class Judge {
       if (!this.results[i]) out.push(this.record({ index: i, grade: 'miss', delta: NaN }));
     }
     return out;
+  }
+
+  /** 第一个还没判过的音符下标，全判完返回 -1 */
+  firstPending(): number {
+    return this.results.findIndex((r) => r === null);
+  }
+
+  /** 跟做模式：视频停住等玩家，做对了直接记这个音符 */
+  force(index: number, grade: Grade, delta: number): Judgement {
+    return this.record({ index, grade, delta });
   }
 
   get total() { return this.notes.length; }

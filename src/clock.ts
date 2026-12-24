@@ -24,6 +24,11 @@ export class SongClock {
       };
       v.requestVideoFrameCallback(loop);
     }
+    // 暂停、跳转后旧的帧信息作废，等下一帧回调再用
+    const invalidate = () => { this.hasFrame = false; };
+    video.addEventListener('pause', invalidate);
+    video.addEventListener('seeking', invalidate);
+    video.addEventListener('play', invalidate);
   }
 
   /** perfMs 时刻对应的歌曲秒数 */

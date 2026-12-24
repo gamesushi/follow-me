@@ -21,10 +21,18 @@ const chapters = [
   ['wave', '大きく手を振る', 'WAVE IT', 185, 189, 201],
 ];
 
+// 每段多少拍一个动作、从段内第几拍开始。
+// 看画面：大多数段每 2 拍（1 秒）出一次结果（黄瓜切一刀、灯开一次、纸拉一下），
+// 落在每秒的后半拍（x.5 秒）；示范者前半拍抬手，后半拍做下去。
+// 太鼓（交互におろす）左右手交替，每拍一下。
+const RHYTHM = { tap: { every: 1, from: 0 } };
+const DEFAULT_RHYTHM = { every: 2, from: 1 };
+
 const notes = [];
 for (const [action, , , , start, end] of chapters) {
-  const k0 = Math.ceil((start - OFFSET) / beat - 1e-6);
-  for (let k = k0; OFFSET + k * beat < end - 1e-6; k++) {
+  const { every, from } = RHYTHM[action] ?? DEFAULT_RHYTHM;
+  const k0 = Math.round((start - OFFSET) / beat) + from;
+  for (let k = k0; OFFSET + k * beat < end - 0.2; k += every) {
     notes.push({ t: +(OFFSET + k * beat).toFixed(3), action });
   }
 }

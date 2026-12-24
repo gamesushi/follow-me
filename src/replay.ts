@@ -85,6 +85,7 @@ async function main() {
   const summary = {
     model, frames, framesWithPerson: seen, avgInferMs: +(inferSum / frames).toFixed(1),
     score: judge.score, counts: judge.counts, rank: judge.rank(), perChapter,
+    events: events.map((e) => ({ t: +e.song.toFixed(3), hand: e.hand, axis: e.axis, dir: e.dir, travel: +e.travel.toFixed(2), y: +e.pos.y.toFixed(2), hd: Number.isFinite(e.handsDist) ? +e.handsDist.toFixed(2) : null })),
   };
   (window as unknown as { __replay: unknown }).__replay = summary;
   out.textContent = JSON.stringify(summary, null, 1);
