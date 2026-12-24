@@ -1,4 +1,5 @@
 import { ACTIONS } from './actions';
+import { FxLayer, fxFor } from './fx';
 import { loadSfxSamples, playSfx, setSfxVolume, sfxLog, unlockSfx } from './sfx';
 import { estimateOffset, Metronome } from './calibrate';
 import { SongClock } from './clock';
@@ -40,6 +41,8 @@ const LOOKAHEAD = 2.0; // 提前几秒让音符出现
 const HIT_X = 0.18; // 判定圈在屏幕宽度的位置
 
 let chart: Chart;
+/** 演出过的特效（测试用） */
+const fxLog: string[] = [];
 let tracker: PoseTracker | null = null;
 let detector = new MotionDetector();
 let lastLandmarks: PoseFrame['landmarks'] = null;
@@ -58,12 +61,21 @@ offsetInput.oninput = () => {
   localStorage.setItem('fm.offset', String(offsetMs));
 };
 
-async function init() {
-  chart = await (await fetch('/charts/doit-ref.json')).json();
+const fx = new FxLayer($<HTMLCanvasElement>('fx'), song);
+const chartSel = $<HTMLSelectElement>('chart-sel');
+chartSel.value = localStorage.getItem('fm.chart') ?? 'ch1-own';
+chartSel.onchange = () => { localStorage.setItem('fm.chart', chartSel.value); void loadChart(chartSel.value); };
+
+async function loadChart(id: string) {
+  chart = await (await fetch(`/charts/${id}.json`)).json();
   song.src = chart.video;
   startSel.innerHTML = `<option value="0">从头（含开场）</option>` +
-    chart.chapters.map((c, i) => `<option value="${c.cardStart - 1}">${i + 1}. ${c.name}（${c.zh}）</option>`).join('');
-  song.addEventListener('error', () => { msg.textContent = '视频加载失败：请确认 assets/ref/doit.mp4 存在。'; });
+    chart.chapters.map((c, i) => `<option value="${Math.max(0, c.cardStart - 1)}">${i + 1}. ${c.name}（${c.zh}）</option>`).join('');
+}
+
+async function init() {
+  song.addEventListener('error', () => { msg.textContent = `视频加载失败：${chart?.video ?? ''}`; });
+  await loadChart(chartSel.value);
 }
 
 // ---------- 摄像头 ----------
@@ -183,7 +195,11 @@ function applyHit(g: Game, songT: number, e: MotionEvent) {
   if (j) {
     showJudgement(g, j);
     // 只有做对了才响：视频、音乐、喊拍一直放，音效跟着玩家
-    playSfx(g.judge.notes[j.index].sfx);
+    const n = g.judge.notes[j.index];
+    playSfx(n.sfx);
+    // 特效也只在做对时演出，视频里本身没有特效
+    fx.play(fxFor(n.sfx), n.fx?.x ?? 0.5, n.fx?.y ?? 0.5, j.grade === 'perfect');
+    fxLog.push(fxFor(n.sfx));
   }
   lastEventInfo = `${e.hand} ${e.axis}${e.dir > 0 ? '+' : '-'} 移动${e.travel.toFixed(2)} → ${j ? `${j.grade} ${(j.delta * 1000).toFixed(0)}ms` : '没对上'}`;
 }
@@ -302,6 +318,8 @@ window.addEventListener('keydown', (ev) => {
   get game() { return game; },
   get chart() { return chart; },
   sfxLog,
+  fxLog,
+  get fxActive() { return fx.active; },
 };
 
 init();

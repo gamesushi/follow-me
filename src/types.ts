@@ -4,7 +4,8 @@ export type ActionId =
 
 import type { SfxId } from './sfx';
 
-export interface Note { t: number; action: ActionId; sfx?: SfxId }
+/** fx：命中特效在视频画面里的位置（0–1），没有就放在画面中间 */
+export interface Note { t: number; action: ActionId; sfx?: SfxId; fx?: { x: number; y: number } }
 
 export interface Scene { start: number; desc: string; sfx: SfxId }
 

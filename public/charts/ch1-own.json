@@ -1,0 +1,188 @@
+{
+ "id": "ch1-own",
+ "title": "follow me 第 1 段（自制）",
+ "video": "/own/ch1_own.mp4",
+ "bpm": 120,
+ "offset": 0,
+ "segments": [
+  {
+   "kind": "intro",
+   "start": 0,
+   "end": 4,
+   "text": ""
+  },
+  {
+   "kind": "intro",
+   "start": 4,
+   "end": 6,
+   "text": "follow me"
+  },
+  {
+   "kind": "intro",
+   "start": 6,
+   "end": 8,
+   "text": "WATCH"
+  },
+  {
+   "kind": "intro",
+   "start": 8,
+   "end": 10,
+   "text": "MOVE"
+  },
+  {
+   "kind": "intro",
+   "start": 10,
+   "end": 12,
+   "text": "ON THE BEAT"
+  },
+  {
+   "kind": "intro",
+   "start": 12,
+   "end": 14,
+   "text": "COPY THE MOVES!"
+  },
+  {
+   "kind": "count",
+   "start": 14,
+   "end": 16,
+   "text": "3 / 2 / 1 / GO!"
+  }
+ ],
+ "chapters": [
+  {
+   "action": "chop",
+   "name": "CHOP!",
+   "zh": "劈下",
+   "cardStart": 16,
+   "playStart": 20,
+   "playEnd": 32,
+   "scenes": [
+    {
+     "start": 20,
+     "desc": "切黄瓜",
+     "sfx": "slice"
+    },
+    {
+     "start": 24,
+     "desc": "牛排撒胡椒",
+     "sfx": "pepper"
+    },
+    {
+     "start": 28,
+     "desc": "打地鼠",
+     "sfx": "bonk"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "t": 20.5,
+   "action": "chop",
+   "sfx": "slice",
+   "fx": {
+    "x": 0.58,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 21.5,
+   "action": "chop",
+   "sfx": "slice",
+   "fx": {
+    "x": 0.56,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 22.5,
+   "action": "chop",
+   "sfx": "slice",
+   "fx": {
+    "x": 0.54,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 23.5,
+   "action": "chop",
+   "sfx": "slice",
+   "fx": {
+    "x": 0.52,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 24.5,
+   "action": "chop",
+   "sfx": "pepper",
+   "fx": {
+    "x": 0.56,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 25.5,
+   "action": "chop",
+   "sfx": "pepper",
+   "fx": {
+    "x": 0.56,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 26.5,
+   "action": "chop",
+   "sfx": "pepper",
+   "fx": {
+    "x": 0.56,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 27.5,
+   "action": "chop",
+   "sfx": "pepper",
+   "fx": {
+    "x": 0.56,
+    "y": 0.47
+   }
+  },
+  {
+   "t": 28.5,
+   "action": "chop",
+   "sfx": "bonk",
+   "fx": {
+    "x": 0.3,
+    "y": 0.46
+   }
+  },
+  {
+   "t": 29.5,
+   "action": "chop",
+   "sfx": "bonk",
+   "fx": {
+    "x": 0.58,
+    "y": 0.43
+   }
+  },
+  {
+   "t": 30.5,
+   "action": "chop",
+   "sfx": "bonk",
+   "fx": {
+    "x": 0.39,
+    "y": 0.43
+   }
+  },
+  {
+   "t": 31.5,
+   "action": "chop",
+   "sfx": "bonk",
+   "fx": {
+    "x": 0.59,
+    "y": 0.42
+   }
+  }
+ ]
+}
