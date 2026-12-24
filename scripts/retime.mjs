@@ -9,8 +9,10 @@ const knots = knotStr.split(',').map((p) => p.split(':').map(Number));
 const parts = [];
 for (let i = 0; i + 1 < knots.length; i++) {
   const [s0, d0] = knots[i], [s1, d1] = knots[i + 1];
+  // 两个点的 dst 相同 = 剪掉这一段（比如多出来的一次弹跳）
+  if (d1 === d0) continue;
   const f = (d1 - d0) / (s1 - s0);
-  parts.push(`[0:v]trim=start=${s0}:end=${s1},setpts=(PTS-STARTPTS)*${f.toFixed(5)}[p${i}]`);
+  parts.push(`[0:v]trim=start=${s0}:end=${s1},setpts=(PTS-STARTPTS)*${f.toFixed(5)}[p${parts.length}]`);
 }
 const cat = parts.map((_, i) => `[p${i}]`).join('') + `concat=n=${parts.length}:v=1:a=0,fps=60,scale=1920:1080:flags=lanczos,format=yuv420p[v]`;
 execFileSync(ffmpeg, ['-v', 'error', '-y', '-i', input, '-filter_complex', [...parts, cat].join(';'), '-map', '[v]', '-an', '-c:v', 'libx264', '-crf', '16', output], { stdio: 'inherit' });
