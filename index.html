@@ -30,7 +30,10 @@
       <label>从哪一段开始
         <select id="start-at"></select>
       </label>
-      <label>音效音量 <b id="sfx-val">70</b>%
+      <label>音乐音量（视频声音）<b id="music-val">100</b>%
+        <input id="music" type="range" min="0" max="100" step="5" value="100" />
+      </label>
+      <label>音效音量（做对时的声音）<b id="sfx-val">70</b>%
         <input id="sfx" type="range" min="0" max="100" step="5" value="70" />
       </label>
       <label>延迟补偿 <b id="offset-val">0</b> ms

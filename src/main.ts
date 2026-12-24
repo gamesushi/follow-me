@@ -26,6 +26,16 @@ const applySfxVol = () => {
 };
 sfxInput.oninput = applySfxVol;
 
+const musicInput = $<HTMLInputElement>('music');
+musicInput.value = localStorage.getItem('fm.music') ?? '100';
+const applyMusicVol = () => {
+  $('music-val').textContent = musicInput.value;
+  localStorage.setItem('fm.music', musicInput.value);
+  song.volume = Number(musicInput.value) / 100;
+};
+musicInput.oninput = applyMusicVol;
+applyMusicVol();
+
 const LOOKAHEAD = 2.0; // 提前几秒让音符出现
 const HIT_X = 0.18; // 判定圈在屏幕宽度的位置
 
