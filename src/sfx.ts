@@ -108,13 +108,43 @@ const SFX: Record<SfxId, (t: number) => void> = {
   chime: (t) => { tone(t, 1568, 0.4, { type: 'triangle', peak: 0.25 }); tone(t + 0.06, 2093, 0.4, { type: 'triangle', peak: 0.2 }); },
 };
 
-/** 已播放的音效（调试用） */
-export const sfxLog: SfxId[] = [];
+/**
+ * 真实录音的音效（从自制视频里截出来的）。有录音就用录音，没有就用上面的合成音。
+ * 文件放在 public/sfx/。
+ */
+const SAMPLE_FILES: Partial<Record<SfxId, string>> = {
+  slice: '/sfx/chop_cucumber.wav',
+};
+const samples: Partial<Record<SfxId, AudioBuffer>> = {};
+
+/** 预先加载录音音效。加载失败时退回合成音，不报错。 */
+export async function loadSfxSamples(): Promise<void> {
+  const c = ac();
+  await Promise.all(Object.entries(SAMPLE_FILES).map(async ([id, url]) => {
+    try {
+      const res = await fetch(url!);
+      if (!res.ok) return;
+      samples[id as SfxId] = await c.decodeAudioData(await res.arrayBuffer());
+    } catch { /* 用合成音 */ }
+  }));
+}
+
+/** 已播放的音效（调试用），录音版记为 "id:sample" */
+export const sfxLog: string[] = [];
 
 export function playSfx(id: SfxId | undefined) {
   if (!id) return;
-  sfxLog.push(id);
   const c = ac();
+  const buf = samples[id];
+  if (buf) {
+    sfxLog.push(`${id}:sample`);
+    const s = c.createBufferSource();
+    s.buffer = buf;
+    s.connect(master!);
+    s.start(c.currentTime + 0.005);
+    return;
+  }
+  sfxLog.push(id);
   SFX[id](c.currentTime + 0.005);
 }
 

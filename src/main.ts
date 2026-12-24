@@ -1,5 +1,5 @@
 import { ACTIONS } from './actions';
-import { playSfx, setSfxVolume, sfxLog, unlockSfx } from './sfx';
+import { loadSfxSamples, playSfx, setSfxVolume, sfxLog, unlockSfx } from './sfx';
 import { estimateOffset, Metronome } from './calibrate';
 import { SongClock } from './clock';
 import { MotionDetector } from './detector';
@@ -154,6 +154,7 @@ function startGame(keyboard: boolean) {
     judge, clock: new SongClock(song), noteEls, keyboard, deltas: [], running: true,
   };
   unlockSfx();
+  void loadSfxSamples();
   applySfxVol();
   game = g;
   onEvent = (e) => {
