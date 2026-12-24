@@ -114,6 +114,7 @@ const SFX: Record<SfxId, (t: number) => void> = {
  */
 const SAMPLE_FILES: Partial<Record<SfxId, string>> = {
   slice: '/sfx/chop_cucumber.wav',
+  pepper: '/sfx/pepper_steak.wav',
 };
 const samples: Partial<Record<SfxId, AudioBuffer>> = {};
 
