@@ -1,11 +1,11 @@
 export type ActionId =
-  | 'chop' | 'pull' | 'flick' | 'andback' | 'squeeze'
+  | 'clap' | 'lift' | 'open' | 'cross' | 'punch' | 'chop' | 'pull' | 'flick' | 'andback' | 'squeeze'
   | 'point' | 'tap' | 'shake' | 'rub' | 'wave';
 
 import type { SfxId } from './sfx';
 
 /** fx：命中特效在视频画面里的位置（0–1），没有就放在画面中间 */
-export interface Note { t: number; action: ActionId; sfx?: SfxId; fx?: { x: number; y: number } }
+export interface Note { t: number; action: ActionId; hand?: 'L' | 'R'; sfx?: SfxId; fx?: { x: number; y: number } }
 
 export interface Scene { start: number; desc: string; sfx: SfxId }
 

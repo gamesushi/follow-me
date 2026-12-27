@@ -11,11 +11,12 @@ export class Metronome {
     await this.ctx.resume();
     const beat = 60 / bpm;
     const t0 = this.ctx.currentTime + 0.3;
-    const ts = this.ctx.getOutputTimestamp();
+    const ts = this.ctx.getOutputTimestamp?.();
     const outLat = (this.ctx.outputLatency || this.ctx.baseLatency || 0);
     // 音频时钟 → performance 时钟
-    const toPerf = (audioT: number) =>
-      (ts.performanceTime ?? performance.now()) + (audioT - (ts.contextTime ?? this.ctx.currentTime) + outLat) * 1000;
+    const toPerf = (audioT: number) => ts?.performanceTime && ts.contextTime
+      ? ts.performanceTime + (audioT - ts.contextTime) * 1000
+      : performance.now() + (audioT - this.ctx.currentTime + outLat) * 1000;
     for (let i = 0; i < leadIn + count; i++) {
       const at = t0 + i * beat;
       const o = this.ctx.createOscillator();

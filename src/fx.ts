@@ -55,8 +55,8 @@ export class FxLayer {
   }
 
   /** 在视频坐标 (u, v) 处演出特效；big = Perfect 时更大一点 */
-  play(kind: FxKind, u = 0.5, v = 0.5, big = false) {
-    const r = this.videoRect();
+  play(kind: FxKind, u = 0.5, v = 0.5, big = false, full = false) {
+    const r = full ? {x:0,y:0,w:this.canvas.clientWidth,h:this.canvas.clientHeight} : this.videoRect();
     const x = r.x + u * r.w, y = r.y + v * r.h;
     const k = (big ? 1.25 : 1) * (r.w / 1280);
     if (reduceMotion()) {

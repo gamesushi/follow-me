@@ -15,10 +15,16 @@ let master: GainNode | null = null;
 
 function ac(): AudioContext {
   if (!ctx) {
-    ctx = new AudioContext();
+    ctx = new AudioContext({ latencyHint: 'interactive' });
     master = ctx.createGain();
     master.gain.value = 0.7;
-    master.connect(ctx.destination);
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -12;
+    limiter.knee.value = 6;
+    limiter.ratio.value = 8;
+    limiter.attack.value = .002;
+    limiter.release.value = .08;
+    master.connect(limiter).connect(ctx.destination);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -27,7 +33,7 @@ function ac(): AudioContext {
 }
 
 /** 在用户点击时调用一次，解锁浏览器音频 */
-export function unlockSfx() { void ac().resume(); }
+export function unlockSfx() { const c = ac(); void c.resume(); return c; }
 
 export function setSfxVolume(v: number) { ac(); master!.gain.value = v; }
 
@@ -125,6 +131,7 @@ export async function loadSfxSamples(): Promise<void> {
   const c = ac();
   await Promise.all(Object.entries(SAMPLE_FILES).map(async ([id, url]) => {
     try {
+      if (samples[id as SfxId]) return;
       const res = await fetch(url!);
       if (!res.ok) return;
       samples[id as SfxId] = await c.decodeAudioData(await res.arrayBuffer());
@@ -143,8 +150,10 @@ export function playSfx(id: SfxId | undefined) {
     sfxLog.push(`${id}:sample`);
     const s = c.createBufferSource();
     s.buffer = buf;
-    s.connect(master!);
-    s.start(c.currentTime + 0.005);
+    const level = c.createGain();
+    level.gain.value = id === 'bonk' ? 1.05 : 2.15;
+    s.connect(level).connect(master!);
+    s.start(c.currentTime + 0.003, id === 'pepper' ? .038 : 0);
     return;
   }
   sfxLog.push(id);

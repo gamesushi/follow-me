@@ -34,9 +34,17 @@ export class PoseTracker {
       runningMode: 'VIDEO' as const,
       numPoses: 1,
     });
-    try {
-      this.landmarker = await PoseLandmarker.createFromOptions(fileset, opts('GPU'));
-    } catch {
+    // 软件 WebGL 的同步读回会阻塞节拍调度，直接使用 WASM。
+    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    const info = gl?.getExtension('WEBGL_debug_renderer_info');
+    const software = !gl || (info && /SwiftShader|llvmpipe|Software/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)));
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    if (!software) {
+      try {
+        this.landmarker = await PoseLandmarker.createFromOptions(fileset, opts('GPU'));
+      } catch { /* GPU 初始化失败时继续走 CPU */ }
+    }
+    if (!this.landmarker) {
       this.landmarker = await PoseLandmarker.createFromOptions(fileset, opts('CPU'));
     }
     const stream = await navigator.mediaDevices.getUserMedia({
@@ -45,6 +53,8 @@ export class PoseTracker {
     });
     this.video.srcObject = stream;
     await this.video.play();
+    // 首次推理会编译着色器，等它完成再启动音乐。
+    this.process(performance.now());
     this.running = true;
     this.schedule();
   }

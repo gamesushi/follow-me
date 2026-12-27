@@ -32,7 +32,7 @@ export class Judge {
       const d = songT - n.t;
       if (d < -WINDOWS.good) break;
       if (this.results[i] || Math.abs(d) > WINDOWS.good) continue;
-      if (!matches(n.action, e)) continue;
+      if (!matches(n.action, e) || (n.hand && !e.synthetic && e.hand !== n.hand)) continue;
       if (Math.abs(d) < bestAbs) { best = i; bestAbs = Math.abs(d); }
     }
     if (best < 0) return null;
